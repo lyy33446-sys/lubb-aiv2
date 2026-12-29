@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071329">
+  <meta name="description" content="لُبّ — تلخيص أذكى، معرفة أعمق.">
+  <title>لُبّ | LUBB</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#071329;--panel:#0d1d3a;--panel2:#102448;--line:rgba(151,180,230,.16);
+      --text:#edf4ff;--muted:#9fb0cc;--blue:#65a8ff;--cyan:#5ee7ef;
+      --shadow:0 24px 70px rgba(0,0,0,.28);--radius:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;color:var(--text);
+      background:radial-gradient(ellipse at 12% 0%,rgba(39,115,220,.19),transparent 38%),
+                 radial-gradient(ellipse at 90% 25%,rgba(29,190,208,.10),transparent 32%),var(--bg);
+      font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    }
+    button,textarea{font:inherit}
+    .shell{width:min(1120px,calc(100% - 32px));margin:auto;padding:28px 0 46px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:38px}
+    .brand{display:flex;align-items:center;gap:13px}
+    .logo{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+      background:linear-gradient(145deg,#72b6ff,#3678e8);color:#06132b;font-size:25px;font-weight:900;
+      box-shadow:0 10px 28px rgba(65,137,244,.3)}
+    .brand-name{font-size:25px;font-weight:850;letter-spacing:.3px}
+    .brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;
+      border:1px solid var(--line);padding:9px 13px;border-radius:999px;background:rgba(12,29,58,.65)}
+    .status-dot{width:8px;height:8px;border-radius:50%;background:#f2b85b;box-shadow:0 0 12px #f2b85b}
+    .hero{text-align:center;margin:0 auto 30px;max-width:720px}
+    .eyebrow{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:1.6px}
+    h1{font-size:clamp(32px,6vw,54px);line-height:1.18;margin:12px 0 12px;font-weight:900}
+    h1 span{background:linear-gradient(90deg,#75b7ff,#66e2e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:15px;line-height:1.9;margin:0}
+    .workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+    .panel{background:linear-gradient(155deg,rgba(16,36,72,.96),rgba(10,25,51,.96));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .panel-head{padding:20px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .panel-title{font-weight:800;font-size:16px}
+    .panel-hint{font-size:12px;color:var(--muted)}
+    .editor-wrap{padding:0 20px 18px}
+    textarea{width:100%;min-height:270px;resize:vertical;border:1px solid var(--line);border-radius:17px;
+      background:rgba(3,13,31,.55);color:var(--text);padding:17px;line-height:1.9;outline:none}
+    textarea::placeholder{color:#7285a6}
+    textarea:focus{border-color:rgba(101,168,255,.7);box-shadow:0 0 0 3px rgba(101,168,255,.10)}
+    .editor-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:10px;color:var(--muted);font-size:11px}
+    .modes{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 17px}
+    .mode{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:#b9c9e2;background:rgba(7,19,41,.6);cursor:pointer;font-size:12px;transition:.2s}
+    .mode.active{background:rgba(78,147,241,.18);border-color:rgba(101,168,255,.65);color:#dcecff}
+    .actions{padding:0 20px 20px;display:flex;gap:10px}
+    .primary,.secondary{border:0;border-radius:14px;padding:13px 17px;cursor:pointer;font-weight:800;transition:transform .15s,opacity .15s}
+    .primary{flex:1;color:#06152e;background:linear-gradient(100deg,#7abaff,#59e0e8);box-shadow:0 9px 25px rgba(65,151,235,.2)}
+    .secondary{color:#d8e6fb;background:rgba(145,174,220,.10);border:1px solid var(--line)}
+    button:hover{transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .result-area{padding:0 20px 20px}
+    .result-box{min-height:270px;border:1px solid var(--line);border-radius:17px;background:rgba(3,13,31,.48);padding:18px;line-height:2;color:#dce8fa;white-space:pre-wrap;overflow-wrap:anywhere}
+    .result-placeholder{height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#7f92b2;gap:12px}
+    .spark{font-size:34px;opacity:.8}
+    .result-tools{display:flex;justify-content:flex-end;margin-top:10px}
+    .message{font-size:12px;line-height:1.8;color:var(--muted);min-height:23px;margin:10px 2px 0}
+    .message.error{color:#ff9b9b}.message.success{color:#82e2bb}
+    footer{text-align:center;color:#7184a5;font-size:11px;margin-top:25px;line-height:1.8}
+    @media(max-width:760px){
+      .shell{width:min(100% - 22px,560px);padding-top:18px}
+      header{margin-bottom:28px}.status{font-size:10px;padding:8px 10px}
+      .workspace{grid-template-columns:1fr}.hero{margin-bottom:24px}
+      textarea{min-height:220px}.result-box{min-height:220px}
+      .panel-head{padding:17px 17px 12px}.editor-wrap,.result-area{padding-left:15px;padding-right:15px}
+      .modes,.actions{padding-left:15px;padding-right:15px}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">ل</div>
+        <div>
+          <div class="brand-name">لُبّ <span style="color:#75b7ff">LUBB</span></div>
+          <div class="brand-sub">تلخيص أذكى.. معرفة أعمق</div>
+        </div>
+      </div>
+      <div class="status"><span class="status-dot" id="statusDot"></span><span id="statusText">بانتظار ربط الذكاء الاصطناعي</span></div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">مساحتك للفهم والمعرفة</div>
+      <h1>خلّ الفكرة توصل <span>لِلُبّ</span></h1>
+      <p>أرسل النص، واختار شتريد تسوي بيه. لُبّ يساعدك ترتّب المعلومات وتفهمها بوضوح.</p>
+    </section>
+
+    <section class="workspace" aria-label="أداة لُبّ">
+      <article class="panel">
+        <div class="panel-head">
+          <div class="panel-title">النص الأصلي</div>
+          <div class="panel-hint">الصق النص هنا</div>
+        </div>
+        <div class="editor-wrap">
+          <textarea id="sourceText" maxlength="30000" placeholder="اكتب أو الصق النص الذي تريد العمل عليه..."></textarea>
+          <div class="editor-foot"><span>يدعم النصوص العربية والإنجليزية</span><span id="charCount">0 / 30000</span></div>
+        </div>
+        <div class="modes" role="group" aria-label="نوع العملية">
+          <button class="mode active" data-mode="summarize" type="button">تلخيص</button>
+          <button class="mode" data-mode="explain" type="button">شرح وتبسيط</button>
+          <button class="mode" data-mode="points" type="button">أهم الأفكار</button>
+        </div>
+        <div class="actions">
+          <button class="primary" id="runButton" type="button">ابدأ المعالجة <span aria-hidden="true">←</span></button>
+          <button class="secondary" id="clearButton" type="button">مسح</button>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div class="panel-title">النتيجة</div>
+          <div class="panel-hint" id="resultLabel">راح تظهر هنا</div>
+        </div>
+        <div class="result-area">
+          <div class="result-box" id="resultBox" aria-live="polite">
+            <div class="result-placeholder"><div class="spark">✦</div><div>النتيجة راح تظهر هنا<br>بعد ما ترسل النص</div></div>
+          </div>
+          <div class="result-tools"><button class="secondary" id="copyButton" type="button" disabled>نسخ النتيجة</button></div>
+          <div class="message" id="message" role="status"></div>
+        </div>
+      </article>
+    </section>
+    <footer>لُبّ LUBB · أداة مساعدة للفهم والتعلّم<br>تحقّق من المعلومات المهمة بالرجوع إلى مصادرك الدراسية.</footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    // سنضع رابط Cloudflare Worker هنا بعد إنشائه واختباره.
+    const API_URL = "ADD_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+
+    const sourceText = document.getElementById("sourceText");
+    const charCount = document.getElementById("charCount");
+    const runButton = document.getElementById("runButton");
+    const clearButton = document.getElementById("clearButton");
+    const copyButton = document.getElementById("copyButton");
+    const resultBox = document.getElementById("resultBox");
+    const message = document.getElementById("message");
+    const resultLabel = document.getElementById("resultLabel");
+    const modeButtons = [...document.querySelectorAll(".mode")];
+    let selectedMode = "summarize";
+    let latestResult = "";
+
+    sourceText.addEventListener("input", () => {
+      charCount.textContent = `${sourceText.value.length.toLocaleString("ar")} / 30000`;
+    });
+
+    modeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        modeButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedMode = button.dataset.mode;
+        resultLabel.textContent = button.textContent;
+      });
+    });
+
+    function showMessage(text, type = "") {
+      message.textContent = text;
+      message.className = `message ${type}`.trim();
+    }
+
+    function showPlaceholder() {
+      resultBox.innerHTML = '<div class="result-placeholder"><div class="spark">✦</div><div>النتيجة راح تظهر هنا<br>بعد ما ترسل النص</div></div>';
+    }
+
+    runButton.addEventListener("click", async () => {
+      const text = sourceText.value.trim();
+
+      if (!text) {
+        showMessage("اكتب النص أولاً حتى نكدر نشتغل عليه.", "error");
+        sourceText.focus();
+        return;
+      }
+      if (API_URL === "ADD_YOUR_CLOUDFLARE_WORKER_URL_HERE") {
+        showMessage("واجهة لُبّ جاهزة، وباقي نربطها بخادم الذكاء الاصطناعي بالخطوة القادمة.", "error");
+        return;
+      }
+
+      runButton.disabled = true;
+      runButton.textContent = "جاري العمل...";
+      copyButton.disabled = true;
+      latestResult = "";
+      resultBox.textContent = "جاري إرسال النص واستلام النتيجة...";
+      showMessage("لحظات، لُبّ يعالج النص.");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, mode: selectedMode })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.error || `تعذّر إكمال الطلب (HTTP ${response.status}).`);
+        }
+
+        const result = data.result || data.summary || data.text;
+        if (typeof result !== "string" || !result.trim()) {
+          throw new Error("وصل رد من الخادم، لكن ما بيه نتيجة نصية مفهومة.");
+        }
+
+        latestResult = result.trim();
+        resultBox.textContent = latestResult;
+        copyButton.disabled = false;
+        showMessage("اكتملت العملية بنجاح.", "success");
+      } catch (error) {
+        resultBox.textContent = "ما كدرنا نحصل على نتيجة هالمرة.";
+        showMessage(error.message || "صار خطأ بالاتصال. حاول مرة ثانية.", "error");
+      } finally {
+        runButton.disabled = false;
+        runButton.innerHTML = 'ابدأ المعالجة <span aria-hidden="true">←</span>';
+      }
+    });
+
+    clearButton.addEventListener("click", () => {
+      sourceText.value = "";
+      charCount.textContent = "0 / 30000";
+      latestResult = "";
+      copyButton.disabled = true;
+      showPlaceholder();
+      showMessage("");
+      sourceText.focus();
+    });
+
+    copyButton.addEventListener("click", async () => {
+      if (!latestResult) return;
+      try {
+        await navigator.clipboard.writeText(latestResult);
+        showMessage("تم نسخ النتيجة.", "success");
+      } catch {
+        showMessage("تعذّر النسخ التلقائي. حدّد النتيجة وانسخها يدوياً.", "error");
+      }
+    });
+  </script>
+</body>
+</html>
